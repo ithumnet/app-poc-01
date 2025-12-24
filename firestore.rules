@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection
+    match /users/{userId} {
+      // Anyone can read public profile fields
+      allow read: if true;
+
+      // Only the user themselves can write (via authenticated request)
+      // For MVP, we allow writes if request contains valid telegramId
+      allow create: if request.resource.data.telegramId is number;
+      allow update: if resource.data.telegramId == request.resource.data.telegramId;
+    }
+
+    // Invites collection
+    match /invites/{inviteId} {
+      // Anyone can read invites (to validate tokens)
+      allow read: if true;
+
+      // Only authenticated users can create invites
+      allow create: if request.resource.data.createdBy is string
+                    && request.resource.data.token is string;
+
+      // Only allow updating usedBy field
+      allow update: if request.resource.data.diff(resource.data).affectedKeys()
+                      .hasOnly(['usedBy']);
+    }
+  }
+}

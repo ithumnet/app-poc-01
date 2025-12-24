@@ -1,0 +1,70 @@
+name: Deploy Bot (Cloud Functions)
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'functions/**'
+      - '.github/workflows/deploy-bot.yml'
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  deploy-functions-dev:
+    name: Deploy Functions to Dev
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/develop'
+
+    environment:
+      name: development
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install Functions dependencies
+        working-directory: ./functions
+        run: npm ci
+
+      - name: Deploy Functions to Dev
+        uses: w9jds/firebase-action@master
+        with:
+          args: deploy --only functions --project ithum-app-poc-01-dev
+        env:
+          GCP_SA_KEY: ${{ secrets.DEV_FIREBASE_SERVICE_ACCOUNT }}
+
+  deploy-functions-prod:
+    name: Deploy Functions to Production
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    environment:
+      name: production
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install Functions dependencies
+        working-directory: ./functions
+        run: npm ci
+
+      - name: Deploy Functions to Production
+        uses: w9jds/firebase-action@master
+        with:
+          args: deploy --only functions --project ithum-mvp01-prod
+        env:
+          GCP_SA_KEY: ${{ secrets.PROD_FIREBASE_SERVICE_ACCOUNT }}

@@ -1,0 +1,19 @@
+{
+  "projects": {
+    "dev": "ithum-app-poc-01-dev",
+    "prod": "ithum-mvp01-prod",
+    "default": "ithum-app-poc-01-dev"
+  },
+  "targets": {
+    "ithum-mvp01-dev": {
+      "hosting": {
+        "app": ["ithum-app-poc-01-dev"]
+      }
+    },
+    "ithum-mvp01-prod": {
+      "hosting": {
+        "app": ["ithum-mvp01-prod"]
+      }
+    }
+  }
+}

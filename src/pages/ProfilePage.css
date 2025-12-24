@@ -1,0 +1,73 @@
+.profile-page {
+  min-height: 100vh;
+  background: var(--bg-primary, #ffffff);
+}
+
+.profile-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary, #666);
+}
+
+.error {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.error p {
+  color: var(--error, #d32f2f);
+  margin-bottom: 20px;
+}
+
+.own-profile-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  background: var(--bg-accent, #e3f2fd);
+  color: var(--accent, #1976d2);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+/* Reuse nav styles from HomePage */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary, #1a1a1a);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: var(--text-secondary, #666);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--accent, #1976d2);
+}
